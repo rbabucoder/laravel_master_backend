@@ -1,7 +1,7 @@
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import { Blog } from '@/types/blog';
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, router } from '@inertiajs/react';
 import clsx from 'clsx';
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -13,6 +13,12 @@ const breadcrumbs: BreadcrumbItem[] = [
 
 interface Props {
     blogsData: Blog[];
+}
+
+function handleDelete(id: number) {
+    if (confirm("Are you sure you want to remove this?")) {
+        router.delete(route('blogs.destroy', id));
+    }
 }
 
 export default function Index({ blogsData }: Props) {
@@ -43,6 +49,9 @@ export default function Index({ blogsData }: Props) {
                     <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700 border border-gray-200 dark:border-gray-700 rounded-md">
                         <thead className="bg-gray-50 dark:bg-gray-800">
                             <tr>
+                                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
+                                    S.No.
+                                </th>
                                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
                                     ID
                                 </th>
@@ -76,6 +85,9 @@ export default function Index({ blogsData }: Props) {
                                             : 'bg-gray-50 dark:bg-gray-800'
                                     )}
                                 >
+                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">
+                                        {index + 1}
+                                    </td>
                                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">
                                         {blog.id}
                                     </td>
@@ -118,10 +130,17 @@ export default function Index({ blogsData }: Props) {
                                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-700 dark:text-gray-200">
                                         <Link
                                             href={route('blogs.edit', blog.id)}
-                                            className="text-xs px-2 py-1 bg-yellow-500 text-white rounded hover:bg-yellow-600"
+                                            className="ml-2 cursor-pointer px-3 py-2 text-xs font-medium text-white bg-yellow-700 rounded-lg hover:bg-yellow-800 focus:ring-4 focus:outline-none focus:ring-red-300"
                                         >
                                             Edit
                                         </Link>
+                                        <button
+                                            onClick={() => handleDelete(blog.id)}
+                                            className="ml-2 cursor-pointer px-3 py-2 text-xs font-medium text-white bg-red-700 rounded-lg hover:bg-red-800 focus:ring-4 focus:outline-none focus:ring-red-300"
+                                        >
+                                            Delete
+                                        </button>
+
                                     </td>
                                 </tr>
                             ))}

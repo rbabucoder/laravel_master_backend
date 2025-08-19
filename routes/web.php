@@ -73,7 +73,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Edit and update blog
     Route::get('blogs/{blog}/edit', [BlogController::class, 'edit'])->name('blogs.edit');
     Route::put('blogs/{blog}', [BlogController::class, 'update'])->name('blogs.update');
-
+    Route::delete('blogs/{blog}', [BlogController::class, 'destroy'])->name('blogs.destroy');
 
 });
 

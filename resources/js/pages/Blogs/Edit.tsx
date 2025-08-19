@@ -1,78 +1,69 @@
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
-import { BlogCategory } from '@/types/blog';
+import { BlogCategory, Blog } from '@/types/blog';
 import { Head, Link, useForm } from '@inertiajs/react';
 import { useState } from 'react';
 
 const breadcrumbs: BreadcrumbItem[] = [
-    {
-        title: 'Blogs Create',
-        href: '/blogs.create',
-    },
+    { title: 'Blogs', href: '/blogs' },
+    { title: 'Edit Blog', href: '#' },
 ];
 
-interface Props {
+interface EditProps {
+    blogData: Blog;
     categories: BlogCategory[];
 }
 
-export default function Create({ categories }: Props) {
-    const { data, setData, post, errors } = useForm({
-        blogTitle: '',
-        slug: '',
-        content: '',
-        category_ids: [] as number[],
+export default function Edit({ blogData, categories }: EditProps) {
+    const { data, setData, errors, processing, post } = useForm({
+        blogTitle: blogData.blogTitle || '',
+        slug: blogData.slug || '',
+        content: blogData.content || '',
         featuredImage: null as File | null,
+        category_ids: blogData.categories?.map((c) => c.id) || [],
+        _method: "PUT", // 👈 spoof method here
     });
 
-    const [preview, setPreview] = useState<string | null>(null);
+    const [preview, setPreview] = useState<string | null>(
+        blogData.featured_image ? `/storage/${blogData.featured_image}` : null
+    );
 
-    function generateSlug(text: string) {
-        return text
-            .toLowerCase()
-            .trim()
-            .replace(/[^a-z0-9\s-]/g, '')
-            .replace(/\s+/g, '-')
-            .replace(/-+/g, '-');
-    }
+    const generateSlug = (title: string) =>
+        title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
 
-    function handleTitleChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const handleTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const title = e.target.value;
         setData('blogTitle', title);
+        setData('slug', generateSlug(title));
+    };
 
-        if (!data.slug || data.slug === generateSlug(data.blogTitle)) {
-            setData('slug', generateSlug(title));
-        }
-    }
-
-    function toggleCategory(id: number) {
-        if (data.category_ids.includes(id)) {
-            setData('category_ids', data.category_ids.filter(cid => cid !== id));
-        } else {
-            setData('category_ids', [...data.category_ids, id]);
-        }
-    }
-
-    function handleImageChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (e.target.files && e.target.files[0]) {
             const file = e.target.files[0];
             setData('featuredImage', file);
-
-            const reader = new FileReader();
-            reader.onloadend = () => {
-                setPreview(reader.result as string);
-            };
-            reader.readAsDataURL(file);
+            setPreview(URL.createObjectURL(file));
         }
-    }
+    };
 
-    function submit(e: React.FormEvent<HTMLFormElement>) {
+    const toggleCategory = (id: number) => {
+        if (data.category_ids.includes(id)) {
+            setData(
+                'category_ids',
+                data.category_ids.filter((cid) => cid !== id)
+            );
+        } else {
+            setData('category_ids', [...data.category_ids, id]);
+        }
+    };
+
+    const submit = (e: React.FormEvent) => {
         e.preventDefault();
-        post(route('blogs.store'));
-    }
+        post(route("blogs.update", blogData.id)); // 👈 use blogData, not blog
+    };
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="Blog Create" />
+            <Head title="Edit Blog" />
 
             <div className="p-6">
                 <div className="flex justify-between items-center mb-6">
@@ -141,9 +132,10 @@ export default function Create({ categories }: Props) {
 
                             <button
                                 type="submit"
-                                className="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg transition"
+                                disabled={processing}
+                                className="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg transition disabled:opacity-50"
                             >
-                                Submit
+                                {processing ? 'Saving...' : 'Update Blog'}
                             </button>
                         </form>
                     </div>
