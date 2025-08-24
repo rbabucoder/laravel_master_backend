@@ -22,7 +22,6 @@ function handleDelete(id: number) {
 }
 
 export default function Index({ blogsData }: Props) {
-    console.log('blogsData', blogsData);
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>

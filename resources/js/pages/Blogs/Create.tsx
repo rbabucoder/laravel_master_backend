@@ -20,6 +20,8 @@ export default function Create({ categories }: Props) {
         blogTitle: '',
         slug: '',
         content: '',
+        blog_head: '',
+        blog_footer: '',
         category_ids: [] as number[],
         featuredImage: null as File | null,
     });
@@ -86,67 +88,123 @@ export default function Create({ categories }: Props) {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {/* Left Side - Blog Form */}
-                    <div className="md:col-span-2 bg-white dark:bg-gray-900 shadow rounded-xl p-6">
+                    <div className='md:col-span-2'>
                         <form onSubmit={submit} className="space-y-6">
-                            <div>
-                                <label htmlFor="blogTitle" className="text-base font-semibold">
-                                    Blog Title
-                                </label>
-                                <input
-                                    id="blogTitle"
-                                    name="blogTitle"
-                                    value={data.blogTitle}
-                                    onChange={handleTitleChange}
-                                    placeholder="Enter blog title"
-                                    className="mt-2 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-800 dark:border-gray-700"
-                                />
-                                {errors.blogTitle && (
-                                    <p className="text-red-500 text-sm mt-1">{errors.blogTitle}</p>
-                                )}
-                            </div>
+                            <div className=" bg-white dark:bg-gray-900 shadow rounded-xl p-6 mb-10">
 
-                            <div>
-                                <label htmlFor="slug" className="text-base font-semibold">
-                                    Slug
-                                </label>
-                                <input
-                                    id="slug"
-                                    name="slug"
-                                    value={data.slug}
-                                    onChange={(e) => setData('slug', generateSlug(e.target.value))}
-                                    placeholder="Auto-generated slug"
-                                    className="mt-2 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-800 dark:border-gray-700"
-                                />
-                                {errors.slug && (
-                                    <p className="text-red-500 text-sm mt-1">{errors.slug}</p>
-                                )}
-                            </div>
+                                <div>
+                                    <label htmlFor="blogTitle" className="text-base font-semibold">
+                                        Blog Title
+                                    </label>
+                                    <input
+                                        id="blogTitle"
+                                        name="blogTitle"
+                                        value={data.blogTitle}
+                                        onChange={handleTitleChange}
+                                        placeholder="Enter blog title"
+                                        className="mt-2 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-800 dark:border-gray-700"
+                                    />
+                                    {errors.blogTitle && (
+                                        <p className="text-red-500 text-sm mt-1">{errors.blogTitle}</p>
+                                    )}
+                                </div>
 
-                            <div>
-                                <label htmlFor="content" className="text-base font-semibold">
-                                    Content (HTML)
-                                </label>
-                                <textarea
-                                    id="content"
-                                    name="content"
-                                    value={data.content}
-                                    onChange={(e) => setData('content', e.target.value)}
-                                    placeholder="Write your blog content..."
-                                    className="mt-2 block w-full h-60 rounded-md border border-gray-300 px-3 py-2 shadow-sm font-mono resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-800 dark:border-gray-700"
-                                />
-                                {errors.content && (
-                                    <p className="text-red-500 text-sm mt-1">{errors.content}</p>
-                                )}
-                            </div>
+                                <div>
+                                    <label htmlFor="slug" className="text-base font-semibold">
+                                        Slug
+                                    </label>
+                                    <input
+                                        id="slug"
+                                        name="slug"
+                                        value={data.slug}
+                                        onChange={(e) => setData('slug', generateSlug(e.target.value))}
+                                        placeholder="Auto-generated slug"
+                                        className="mt-2 block w-full rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-800 dark:border-gray-700"
+                                    />
+                                    {errors.slug && (
+                                        <p className="text-red-500 text-sm mt-1">{errors.slug}</p>
+                                    )}
+                                </div>
 
-                            <button
-                                type="submit"
-                                className="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg transition"
-                            >
-                                Submit
-                            </button>
+                                <div>
+                                    <label htmlFor="content" className="text-base font-semibold">
+                                        Content (HTML)
+                                    </label>
+                                    <textarea
+                                        id="content"
+                                        name="content"
+                                        value={data.content}
+                                        onChange={(e) => setData('content', e.target.value)}
+                                        placeholder="Write your blog content..."
+                                        className="mt-2 block w-full h-60 rounded-md border border-gray-300 px-3 py-2 shadow-sm font-mono resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-800 dark:border-gray-700"
+                                    />
+                                    {errors.content && (
+                                        <p className="text-red-500 text-sm mt-1">{errors.content}</p>
+                                    )}
+                                </div>
+
+
+
+                            </div>
+                            <div className=" bg-white dark:bg-gray-900 shadow rounded-xl p-6">
+
+
+
+                                <div>
+                                    <label htmlFor="blog_head" className="text-base font-semibold">
+                                        Blog Head
+                                    </label>
+                                    <textarea
+                                        id="blog_head"
+                                        name="blog_head"
+                                        value={data.blog_head}
+                                        onChange={(e) => setData('blog_head', e.target.value)}
+                                        placeholder="Write your blog head..."
+                                        className="mt-2 block w-full h-40 rounded-md border border-gray-300 px-3 py-2 shadow-sm font-mono resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-800 dark:border-gray-700"
+                                    />
+                                    {errors.blog_head && (
+                                        <p className="text-red-500 text-sm mt-1">{errors.blog_head}</p>
+                                    )}
+                                </div>
+
+
+                            </div>
+                            <div className=" bg-white dark:bg-gray-900 shadow rounded-xl p-6">
+
+
+
+                                <div>
+                                    <label htmlFor="blog_footer" className="text-base font-semibold">
+                                        Blog Footer
+                                    </label>
+                                    <textarea
+                                        id="blog_footer"
+                                        name="blog_footer"
+                                        value={data.blog_footer}
+                                        onChange={(e) => setData('blog_footer', e.target.value)}
+                                        placeholder="Write your blog footer..."
+                                        className="mt-2 block w-full h-40 rounded-md border border-gray-300 px-3 py-2 shadow-sm font-mono resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-800 dark:border-gray-700"
+                                    />
+                                    {errors.blog_footer && (
+                                        <p className="text-red-500 text-sm mt-1">{errors.blog_footer}</p>
+                                    )}
+                                </div>
+
+
+
+                            </div>
+                            <div className=" bg-white dark:bg-gray-900 shadow rounded-xl p-6">
+
+                                <button
+                                    type="submit"
+                                    className="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg transition"
+                                >
+                                    Submit
+                                </button>
+                            </div>
                         </form>
                     </div>
+
 
                     {/* Right Side - Featured Image + Categories */}
                     <div className="bg-white dark:bg-gray-900 shadow rounded-xl p-6">
@@ -192,6 +250,6 @@ export default function Create({ categories }: Props) {
                     </div>
                 </div>
             </div>
-        </AppLayout>
+        </AppLayout >
     );
 }

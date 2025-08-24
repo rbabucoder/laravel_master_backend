@@ -3,6 +3,8 @@ export type Blog = {
     blogTitle: string;
     slug: string;
     content: string;
+    blog_head: string;
+    blog_footer: string;
     featured_image: string;
     created_at: string;
     updated_at: string;

@@ -68,8 +68,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->only(['index', 'create', 'store']);
 
     // Blog Categories routes
-    Route::resource('blog-categories', BlogCategoryController::class)
-        ->only(['index', 'create', 'store']);
+    // Route::resource('blog-categories', BlogCategoryController::class)
+    //     ->only(['index', 'create', 'store']);
+    Route::resource('blog-categories', BlogCategoryController::class);
+    Route::get('blog-categories/{id}/edit', [BlogCategoryController::class, 'edit'])->name('blog-categories.edit');
+    Route::put('blog-categories/{id}', [BlogCategoryController::class, 'update'])->name('blog-categories.update');
+    Route::delete('blog-categories/{id}', [BlogCategoryController::class, 'destroy'])
+        ->name('blog-categories.destroy');
+
     // Edit and update blog
     Route::get('blogs/{blog}/edit', [BlogController::class, 'edit'])->name('blogs.edit');
     Route::put('blogs/{blog}', [BlogController::class, 'update'])->name('blogs.update');

@@ -9,8 +9,14 @@ class Blog extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['blogTitle', 'slug', 'content', 'featured_image'];
-
+    protected $fillable = [
+        'blogTitle',
+        'slug',
+        'content',
+        'featured_image',
+        'blog_head',
+        'blog_footer',
+    ];
     public function categories()
     {
         return $this->belongsToMany(
